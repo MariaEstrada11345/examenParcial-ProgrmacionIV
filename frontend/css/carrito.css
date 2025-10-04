@@ -1,0 +1,11 @@
+.modal {
+    z-index: 99999 !important;
+}
+
+.modal-backdrop {
+    z-index: 99998 !important;
+}
+
+.carrito-sidebar {
+    z-index: 99997;
+}

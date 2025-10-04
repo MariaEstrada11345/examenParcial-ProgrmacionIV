@@ -1,0 +1,76 @@
+/* Fondo con degradado */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #4facfe, #7366ff);
+  height: 100vh;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Caja de login */
+.login-box {
+  background: #fff;
+  padding: 40px 30px;
+  border-radius: 12px;
+  box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.2);
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+}
+
+/* Título */
+.login-box h3 {
+  font-weight: bold;
+  margin-bottom: 25px;
+  color: #333;
+}
+
+/* Inputs */
+.login-box .form-control {
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 15px;
+  border: 1px solid #ddd;
+  transition: 0.3s;
+}
+
+.login-box .form-control:focus {
+  border-color: #4facfe;
+  box-shadow: 0px 0px 6px rgba(79, 172, 254, 0.5);
+}
+
+/* Botón */
+.btn-login {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(90deg, #4facfe, #7366ff);
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+.btn-login:hover {
+  opacity: 0.9;
+}
+
+/* Link extra */
+.extra-links {
+  margin-top: 15px;
+}
+
+.extra-links a {
+  text-decoration: none;
+  font-size: 14px;
+  color: #4facfe;
+  transition: 0.3s;
+}
+
+.extra-links a:hover {
+  text-decoration: underline;
+}

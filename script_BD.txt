@@ -1,0 +1,52 @@
+-- Crear base de datos (si no existe)
+CREATE DATABASE IF NOT EXISTS carwash_db;
+USE carwash_db;
+
+-- Tabla de clientes
+CREATE TABLE clientes (
+    id_cliente INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    telefono VARCHAR(20),
+    direccion VARCHAR(200),
+    correo VARCHAR(100)
+);
+
+-- Tabla de servicios
+CREATE TABLE servicios (
+    id_servicio INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    descripcion TEXT,
+    precio DECIMAL(10,2) NOT NULL,
+    disponible_local BOOLEAN DEFAULT TRUE,
+    disponible_domicilio BOOLEAN DEFAULT TRUE
+);
+
+-- Tabla de productos
+CREATE TABLE productos (
+    id_producto INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    descripcion TEXT,
+    precio DECIMAL(10,2) NOT NULL,
+    stock INT DEFAULT 0
+);
+
+-- Tabla de órdenes
+CREATE TABLE ordenes (
+    id_orden INT AUTO_INCREMENT PRIMARY KEY,
+    id_cliente INT NOT NULL,
+    fecha DATETIME DEFAULT CURRENT_TIMESTAMP,
+    tipo_venta ENUM('local','domicilio') NOT NULL,
+    total DECIMAL(10,2),
+    FOREIGN KEY (id_cliente) REFERENCES clientes(id_cliente)
+);
+
+-- Tabla de detalles de órdenes (productos y servicios adquiridos)
+CREATE TABLE orden_detalles (
+    id_detalle INT AUTO_INCREMENT PRIMARY KEY,
+    id_orden INT NOT NULL,
+    tipo_item ENUM('producto','servicio') NOT NULL,
+    id_item INT NOT NULL,
+    cantidad INT DEFAULT 1,
+    subtotal DECIMAL(10,2),
+    FOREIGN KEY (id_orden) REFERENCES ordenes(id_orden)
+);
